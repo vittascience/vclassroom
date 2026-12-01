@@ -468,65 +468,28 @@ class ControllerGroupAdmin extends Controller
                         }
                     }
                 },
-                'disable_user' => function ($data) {
-                    if (isset($data['user_id']) && $data['user_id'] != null) {
-                        $user_id = htmlspecialchars($data['user_id']);
+                'remove_user_from_group' => function ($data) {
+                    if (empty($data['user_id'])) return ['message' => 'missing data'];
+                    $user_id = (int)$data['user_id'];
+                    if ($user_id == $_SESSION['id']) return ['message' => 'not_allowed'];
 
-                        // Check if the requester is related to the user and if the user is not an admin
-                        $Authorization = $this->getAuthorization($this->entityManager, $user_id);
-                        if ($Authorization['message'] == "not_allowed")
-                            return ['message' => 'not_allowed'];
+                    // Check if the requester is related to the user and if the user is not an admin
+                    $Authorization = $this->getAuthorization($this->entityManager, $user_id);
+                    if ($Authorization['message'] == "not_allowed")
+                        return ['message' => 'not_allowed'];
 
-                        $userR = $this->entityManager->getRepository(Regular::class)->findOneBy(['user' => $user_id]);
-                        if ($userR) {
-                            $userR->setActive(0);
-                            $this->entityManager->persist($userR);
+                    // Only unlink the groups the requester administers; the account itself is left untouched
+                    $linkRepository = $this->entityManager->getRepository(UsersLinkGroups::class);
+                    $appFromGroupRepository = $this->entityManager->getRepository(UsersLinkApplicationsFromGroups::class);
+                    foreach ($linkRepository->findBy(['user' => $user_id]) as $link) {
+                        if (!$linkRepository->findOneBy(['group' => $link->getGroup(), 'rights' => 1, 'user' => $_SESSION['id']])) continue;
+                        foreach ($appFromGroupRepository->findBy(['user' => $user_id, 'group' => $link->getGroup()]) as $appFromGroup) {
+                            $this->entityManager->remove($appFromGroup);
                         }
-                        $this->entityManager->flush();
-                        return ['message' => 'success'];
-                    } else {
-                        return ['message' => 'missing data'];
+                        $this->entityManager->remove($link);
                     }
-                },
-                'delete_user' => function ($data) {
-                    if (isset($data['user_id']) && $data['user_id'] != null) {
-                        $user_id = htmlspecialchars($data['user_id']);
-
-                        // Check if the requester is related to the user and if the user is not an admin
-                        $Authorization = $this->getAuthorization($this->entityManager, $user_id);
-                        if ($Authorization['message'] == "not_allowed")
-                            return ['message' => 'not_allowed'];
-
-
-                        $user = $this->entityManager->getRepository(User::class)->findOneBy(['id' => $user_id]);
-                        $this->entityManager->remove($user);
-
-                        $userR = $this->entityManager->getRepository(Regular::class)->findOneBy(['user' => $user_id]);
-                        if ($userR) {
-                            $this->entityManager->remove($userR);
-                        }
-
-                        $userT = $this->entityManager->getRepository(Teacher::class)->findOneBy(['user' => $user_id]);
-                        if ($userT) {
-                            $this->entityManager->remove($userT);
-                        }
-
-                        // Delete the link between the user and the group
-                        $userlinkgroups = $this->entityManager->getRepository(UsersLinkGroups::class)->findBy(['user' => $user_id]);
-                        foreach ($userlinkgroups as $key_ulg => $value_ulg) {
-                            $this->entityManager->remove($userlinkgroups[$key_ulg]);
-                        }
-
-                        // Delete the link between the user and the application
-                        $userlinkapplications = $this->entityManager->getRepository(UsersLinkApplications::class)->findBy(['user' => $user_id]);
-                        foreach ($userlinkapplications as $key_ula => $value_ula) {
-                            $this->entityManager->remove($userlinkapplications[$key_ula]);
-                        }
-                        $this->entityManager->flush();
-                        return ['message' => 'success'];
-                    } else {
-                        return ['message' => 'missing data'];
-                    }
+                    $this->entityManager->flush();
+                    return ['message' => 'success'];
                 },
                 'activate_user' => function ($data) {
                     if (isset($data['user_id']) && $data['user_id'] != null) {
