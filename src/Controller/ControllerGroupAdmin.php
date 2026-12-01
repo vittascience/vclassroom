@@ -1201,7 +1201,7 @@ class ControllerGroupAdmin extends Controller
         $requesterId = intval($_SESSION['id']);
         $user = $em->getRepository(Regular::class)->findOneBy(['user' => $user_id]);
         $requesterAdminGroupIds = array_map(function ($link) {
-            return $link->getGroup()->getId();
+            return $link->getGroup();
         }, $em->getRepository(UsersLinkGroups::class)->findBy(['user' => $requesterId, 'rights' => 1]));
         $GroupsOfUser = $em->getRepository(UsersLinkGroups::class)->findBy(['user' => $user_id]);
 
@@ -1209,7 +1209,7 @@ class ControllerGroupAdmin extends Controller
         $isGroupAdmin = false;
         $hasForeignGroup = false;
         foreach ($GroupsOfUser as $link) {
-            if (in_array($link->getGroup()->getId(), $requesterAdminGroupIds)) $isRelated = true;
+            if (in_array($link->getGroup(), $requesterAdminGroupIds)) $isRelated = true;
             else $hasForeignGroup = true;
             if ($link->getRights() == 1) $isGroupAdmin = true;
         }
