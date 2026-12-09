@@ -305,4 +305,39 @@ class ClassroomLinkUserRepository extends EntityRepository
             ->getQuery()
             ->getResult();
     }
+
+    /** Élèves distincts inscrits dans au moins une classe (lien de droits 0). */
+    public function countDistinctStudents(): int
+    {
+        return (int) $this->createQueryBuilder('l')
+            ->select('COUNT(DISTINCT IDENTITY(l.user))')
+            ->where('l.rights = 0')
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    /** @return int[] élèves sans compte classique des classes dont le compte est le seul enseignant */
+    public function soleTeacherStudentIds(int $teacherId): array
+    {
+        return array_map('intval', $this->getEntityManager()->getConnection()->fetchFirstColumn(
+            "SELECT DISTINCT s.id_user
+                FROM classroom_users_link_classrooms t
+                JOIN classroom_users_link_classrooms s ON s.id_classroom = t.id_classroom AND s.rights = 0
+                WHERE t.id_user = ? AND t.rights = 2
+                    AND NOT EXISTS (SELECT 1 FROM classroom_users_link_classrooms o WHERE o.id_classroom = t.id_classroom AND o.rights = 2 AND o.id_user <> t.id_user)
+                    AND NOT EXISTS (SELECT 1 FROM user_regulars r WHERE r.id = s.id_user)",
+            [$teacherId]
+        ));
+    }
+
+    /** Supprime les classes dont le compte est le seul enseignant ; leurs liens suivent par cascade. */
+    public function deleteClassroomsOfSoleTeacher(int $teacherId): int
+    {
+        return (int) $this->getEntityManager()->getConnection()->executeStatement(
+            "DELETE c FROM classrooms c JOIN classroom_users_link_classrooms t ON t.id_classroom = c.id
+                WHERE t.id_user = ? AND t.rights = 2
+                    AND NOT EXISTS (SELECT 1 FROM classroom_users_link_classrooms o WHERE o.id_classroom = c.id AND o.rights = 2 AND o.id_user <> t.id_user)",
+            [$teacherId]
+        );
+    }
 }

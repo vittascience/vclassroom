@@ -6,6 +6,8 @@ use Doctrine\ORM\Mapping as ORM;
 use User\Entity\User;
 
 #[ORM\Table(name: 'classroom_users_link_applications')]
+#[ORM\Index(name: 'user_id', columns: ['user_id'])]
+#[ORM\Index(name: 'application_id', columns: ['application_id'])]
 #[ORM\Entity(repositoryClass: \Classroom\Repository\UsersLinkApplicationsRepository::class)]
 class UsersLinkApplications
 {

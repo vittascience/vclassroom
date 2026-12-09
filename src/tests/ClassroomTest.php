@@ -12,6 +12,8 @@ class ClassroomTest extends TestCase
 {
     public const TEST_CLASSROOM_LINK = "aaaaa";
 
+    private $classroom;
+
     public function setUp(): void
     {
         $this->classroom = new Classroom();

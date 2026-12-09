@@ -24,7 +24,7 @@ class Applications
     /**
      * @var string
      */
-    #[ORM\Column(name: 'description', type: 'text', length: 1500, nullable: true)]
+    #[ORM\Column(name: 'description', type: 'string', length: 255)]
     private $description;
 
     /**

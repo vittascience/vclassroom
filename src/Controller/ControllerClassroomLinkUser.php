@@ -2,8 +2,9 @@
 
 namespace Classroom\Controller;
 
-use DAO\RegularDAO;
+use User\Entity\UserPremium;
 use User\Entity\User;
+use User\Entity\Regular;
 use User\Entity\ClassroomUser;
 use Classroom\Entity\Applications;
 use Classroom\Entity\ActivityLinkUser;
@@ -39,8 +40,8 @@ class ControllerClassroomLinkUser extends Controller
                 $currentUserId = intval($_SESSION["id"]);
 
                 // get the statuses for the current user
-                $isPremium = RegularDAO::getSharedInstance()->isTester($currentUserId);
-                $isAdmin = RegularDAO::getSharedInstance()->isAdmin($currentUserId);
+                $isPremium = $this->entityManager->getRepository(UserPremium::class)->isActive($currentUserId);
+                $isAdmin = $this->entityManager->getRepository(Regular::class)->isAdmin($currentUserId);
 
                 // bind and sanitize .env demoStudent
                 $demoStudent = $this->manageDemoStudentPseudo();
@@ -230,8 +231,8 @@ class ControllerClassroomLinkUser extends Controller
                 if (!$classroom) return array('errorType' => 'classroomNotAllowed');
 
                 // get the statuses for the current user
-                $isPremium = RegularDAO::getSharedInstance()->isTester($currentUserId);
-                $isAdmin = RegularDAO::getSharedInstance()->isAdmin($currentUserId);
+                $isPremium = $this->entityManager->getRepository(UserPremium::class)->isActive($currentUserId);
+                $isAdmin = $this->entityManager->getRepository(Regular::class)->isAdmin($currentUserId);
 
                 // bind and sanitize .env demoStudent
                 $demoStudent = $this->manageDemoStudentPseudo();

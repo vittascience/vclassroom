@@ -9,6 +9,8 @@ use Classroom\Entity\Applications;
 use Classroom\Entity\Groups;
 
 #[ORM\Table(name: 'classroom_groups_link_applications')]
+#[ORM\Index(name: 'group_id', columns: ['group_id'])]
+#[ORM\Index(name: 'application_id', columns: ['application_id'])]
 #[ORM\Entity(repositoryClass: \Classroom\Repository\GroupsLinkApplicationsRepository::class)]
 class GroupsLinkApplications
 {

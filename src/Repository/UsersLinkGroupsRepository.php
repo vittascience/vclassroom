@@ -19,6 +19,20 @@ use Classroom\Entity\UsersLinkApplicationsFromGroups;
 
 class UsersLinkGroupsRepository extends EntityRepository
 {
+    /** Fin la plus tardive des groupes que le compte administre, « AAAA-MM-JJ HH:MM:SS ». */
+    public function latestGroupEndAsAdmin(int $userId): ?string
+    {
+        $end = $this->createQueryBuilder('l')
+            ->select('MAX(g.dateEnd)')
+            ->innerJoin('l.group', 'g')
+            ->where('l.user = :user')
+            ->andWhere('l.rights = 1')
+            ->setParameter('user', $userId)
+            ->getQuery()
+            ->getSingleScalarResult();
+        return $end === null || $end === '' ? null : (string) $end;
+    }
+
     // Récupère la requête principale selon le type de groupe
     private function getMainQuery(int $group_id, string $orderByField)
     {

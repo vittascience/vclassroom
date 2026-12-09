@@ -12,6 +12,7 @@ use Interfaces\Entity\Project;
 use DateTime;
 
 #[ORM\Table(name: 'classroom_activities_link_classroom_users')]
+#[ORM\Index(name: 'idx_alu_user_date_end', columns: ['id_user', 'date_end'])]
 #[ORM\Entity(repositoryClass: \Classroom\Repository\ActivityLinkUserRepository::class)]
 class ActivityLinkUser implements \JsonSerializable, \Utils\JsonDeserializer
 {
@@ -32,7 +33,7 @@ class ActivityLinkUser implements \JsonSerializable, \Utils\JsonDeserializer
     /**
      * @var string
      */
-    #[ORM\Column(name: 'reference', type: 'string', length: 13, nullable: false)]
+    #[ORM\Column(name: 'reference', type: 'string', length: 13, nullable: false, options: ['default' => '123456789'])]
     private $reference;
 
     /**
@@ -101,7 +102,7 @@ class ActivityLinkUser implements \JsonSerializable, \Utils\JsonDeserializer
     /**
      * @var int
      */
-    #[ORM\Column(name: 'note', type: 'smallint', nullable: false)]
+    #[ORM\Column(name: 'note', type: 'smallint', nullable: true)]
     private $note = 4;
 
     /**
@@ -137,7 +138,7 @@ class ActivityLinkUser implements \JsonSerializable, \Utils\JsonDeserializer
     /**
      * @var String
      */
-    #[ORM\Column(name: 'response', type: 'text', nullable: true)]
+    #[ORM\Column(name: 'response', type: 'text', length: 65535, nullable: true)]
     private $response = null;
 
     /**
@@ -149,7 +150,7 @@ class ActivityLinkUser implements \JsonSerializable, \Utils\JsonDeserializer
     /**
      * @var String
      */
-    #[ORM\Column(name: 'optional_data', type: 'text', nullable: true)]
+    #[ORM\Column(name: 'optional_data', type: 'text', length: 65535, nullable: true)]
     private $optionalData = null;
 
 
@@ -410,7 +411,7 @@ class ActivityLinkUser implements \JsonSerializable, \Utils\JsonDeserializer
         if (is_string($introduction)  && strlen($introduction) < 2000) {
             $this->introduction = $introduction;
         } else {
-            throw new EntityDataIntegrityException("introduction needs to be string with a lenght lesser than 2000 and" . strlen($introduction));
+            throw new EntityDataIntegrityException("introduction needs to be string with a lenght lesser than 2000");
         }
     }
     /**

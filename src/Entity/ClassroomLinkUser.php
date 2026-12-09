@@ -9,6 +9,7 @@ use User\Entity\User;
 use Classroom\Entity\Classroom;
 
 #[ORM\Table(name: 'classroom_users_link_classrooms')]
+#[ORM\Index(name: 'idx_culc_rights_user', columns: ['rights', 'id_user'])]
 #[ORM\Entity(repositoryClass: \Classroom\Repository\ClassroomLinkUserRepository::class)]
 class ClassroomLinkUser implements \JsonSerializable, \Utils\JsonDeserializer
 {

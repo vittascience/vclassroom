@@ -7,6 +7,8 @@ use User\Entity\User;
 
 
 #[ORM\Table(name: 'classroom_users_link_groups')]
+#[ORM\Index(name: 'user_id', columns: ['user_id'])]
+#[ORM\Index(name: 'group_id', columns: ['group_id'])]
 #[ORM\Entity(repositoryClass: \Classroom\Repository\UsersLinkGroupsRepository::class)]
 class UsersLinkGroups implements \JsonSerializable, \Utils\JsonDeserializer
 {
@@ -32,7 +34,7 @@ class UsersLinkGroups implements \JsonSerializable, \Utils\JsonDeserializer
      * 0=user, 1=admin (TBD : Classroom come from admin status on user_regular table @ is_admin)
      * @var integer
      */
-    #[ORM\Column(name: 'rights', type: 'integer', length: 2, nullable: true)]
+    #[ORM\Column(name: 'rights', type: 'integer')]
     private $rights;
 
     /**

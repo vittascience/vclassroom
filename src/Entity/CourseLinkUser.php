@@ -34,19 +34,19 @@ class CourseLinkUser implements \JsonSerializable, \Utils\JsonDeserializer
     /**
      * @var string
      */
-    #[ORM\Column(name: 'reference', type: 'string', length: 13, nullable: true)]
+    #[ORM\Column(name: 'reference', type: 'string', length: 16, nullable: true)]
     private $reference;
 
     /**
      * @var String
      */
-    #[ORM\Column(name: 'activities_references', type: 'text', nullable: true)]
+    #[ORM\Column(name: 'activities_references', type: 'text', length: 65535, nullable: true)]
     private $activitiesReferences;
 
      /**
      * @var String
      */
-    #[ORM\Column(name: 'activities_data', type: 'text', nullable: true)]
+    #[ORM\Column(name: 'activities_data', type: 'text', length: 65535, nullable: true)]
     private $activitiesData;
 
     /**

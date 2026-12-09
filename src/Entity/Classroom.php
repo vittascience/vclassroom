@@ -46,7 +46,7 @@ class Classroom implements \JsonSerializable, \Utils\JsonDeserializer
     /**
      * @var bool
      */
-    #[ORM\Column(name: 'is_blocked', type: 'boolean', nullable: true)]
+    #[ORM\Column(name: 'is_blocked', type: 'boolean', options: ['default' => false])]
     private $isBlocked = false;
 
     /**
