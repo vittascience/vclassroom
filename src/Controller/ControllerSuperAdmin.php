@@ -144,8 +144,8 @@ class ControllerSuperAdmin extends Controller
                         isset($data['application_description']) && $data['application_description'] != null
                     ) {
                         $application_id = htmlspecialchars($data['application_id']);
-                        $application_name = htmlspecialchars($data['application_name']);
-                        $application_description = htmlspecialchars($data['application_description']);
+                        $application_name = strip_tags(trim($data['application_name']));
+                        $application_description = strip_tags(trim($data['application_description']));
                         $application_color = isset($data['application_color']) ? $data['application_color'] : null;
                         $restriction_max = isset($data['restriction_max']) ? htmlspecialchars($data['restriction_max']) : 0;
 
@@ -154,7 +154,7 @@ class ControllerSuperAdmin extends Controller
 
 
 
-                        $application_image = isset($data['application_image']) ? htmlspecialchars($data['application_image']) : null;
+                        $application_image = isset($data['application_image']) ? trim($data['application_image']) : null;
                         $lti_data = isset($data['lti_data']) ? json_decode($data['lti_data'], true) : null;
 
                         $app = $this->entityManager->getRepository(Applications::class)->findOneBy(['id' => $application_id]);
@@ -196,14 +196,14 @@ class ControllerSuperAdmin extends Controller
 
                         // Only for lti apps
                         if ($lti_data['isLti']) {
-                            $lti_data['clientId'] = isset($lti_data['clientId']) ? htmlspecialchars($lti_data['clientId']) : null;
-                            $lti_data['deploymentId'] = isset($lti_data['deploymentId']) ? htmlspecialchars($lti_data['deploymentId']) : null;
-                            $lti_data['toolUrl'] = isset($lti_data['toolUrl']) ? htmlspecialchars($lti_data['toolUrl']) : null;
-                            $lti_data['publicKeySet'] = isset($lti_data['publicKeySet']) ? htmlspecialchars($lti_data['publicKeySet']) : null;
-                            $lti_data['loginUrl'] = isset($lti_data['loginUrl']) ? htmlspecialchars($lti_data['loginUrl']) : null;
-                            $lti_data['redirectionUrl'] = isset($lti_data['redirectionUrl']) ? htmlspecialchars($lti_data['redirectionUrl']) : null;
-                            $lti_data['deepLinkUrl'] = isset($lti_data['deepLinkUrl']) ? htmlspecialchars($lti_data['deepLinkUrl']) : null;
-                            $lti_data['privateKey'] = isset($lti_data['privateKey']) ? htmlspecialchars($lti_data['privateKey']) : null;
+                            $lti_data['clientId'] = isset($lti_data['clientId']) ? trim($lti_data['clientId']) : null;
+                            $lti_data['deploymentId'] = isset($lti_data['deploymentId']) ? trim($lti_data['deploymentId']) : null;
+                            $lti_data['toolUrl'] = isset($lti_data['toolUrl']) ? trim($lti_data['toolUrl']) : null;
+                            $lti_data['publicKeySet'] = isset($lti_data['publicKeySet']) ? trim($lti_data['publicKeySet']) : null;
+                            $lti_data['loginUrl'] = isset($lti_data['loginUrl']) ? trim($lti_data['loginUrl']) : null;
+                            $lti_data['redirectionUrl'] = isset($lti_data['redirectionUrl']) ? trim($lti_data['redirectionUrl']) : null;
+                            $lti_data['deepLinkUrl'] = isset($lti_data['deepLinkUrl']) ? trim($lti_data['deepLinkUrl']) : null;
+                            $lti_data['privateKey'] = isset($lti_data['privateKey']) ? trim($lti_data['privateKey']) : null;
 
                             // Check if data are not null
                             if (
@@ -290,9 +290,9 @@ class ControllerSuperAdmin extends Controller
                         isset($data['application_name']) && $data['application_name'] != null &&
                         isset($data['application_description']) && $data['application_description'] != null
                     ) {
-                        $application_name = htmlspecialchars($data['application_name']);
-                        $application_description = htmlspecialchars($data['application_description']);
-                        $application_image = isset($data['application_image']) ? htmlspecialchars($data['application_image']) : null;
+                        $application_name = strip_tags(trim($data['application_name']));
+                        $application_description = strip_tags(trim($data['application_description']));
+                        $application_image = isset($data['application_image']) ? trim($data['application_image']) : null;
                         $application_color = isset($data['application_color']) ? $data['application_color'] : null;
                         $restriction_max = isset($data['restriction_max']) ? htmlspecialchars($data['restriction_max']) : 0;
 
@@ -320,14 +320,14 @@ class ControllerSuperAdmin extends Controller
 
                         // Only for lti apps
                         if ($lti_data['isLti']) {
-                            $lti_data['clientId'] = isset($lti_data['clientId']) ? htmlspecialchars($lti_data['clientId']) : null;
-                            $lti_data['deploymentId'] = isset($lti_data['deploymentId']) ? htmlspecialchars($lti_data['deploymentId']) : null;
-                            $lti_data['toolUrl'] = isset($lti_data['toolUrl']) ? htmlspecialchars($lti_data['toolUrl']) : null;
-                            $lti_data['publicKeySet'] = isset($lti_data['publicKeySet']) ? htmlspecialchars($lti_data['publicKeySet']) : null;
-                            $lti_data['loginUrl'] = isset($lti_data['loginUrl']) ? htmlspecialchars($lti_data['loginUrl']) : null;
-                            $lti_data['redirectionUrl'] = isset($lti_data['redirectionUrl']) ? htmlspecialchars($lti_data['redirectionUrl']) : null;
-                            $lti_data['deepLinkUrl'] = isset($lti_data['deepLinkUrl']) ? htmlspecialchars($lti_data['deepLinkUrl']) : null;
-                            $lti_data['privateKey'] = isset($lti_data['privateKey']) ? htmlspecialchars($lti_data['privateKey']) : null;
+                            $lti_data['clientId'] = isset($lti_data['clientId']) ? trim($lti_data['clientId']) : null;
+                            $lti_data['deploymentId'] = isset($lti_data['deploymentId']) ? trim($lti_data['deploymentId']) : null;
+                            $lti_data['toolUrl'] = isset($lti_data['toolUrl']) ? trim($lti_data['toolUrl']) : null;
+                            $lti_data['publicKeySet'] = isset($lti_data['publicKeySet']) ? trim($lti_data['publicKeySet']) : null;
+                            $lti_data['loginUrl'] = isset($lti_data['loginUrl']) ? trim($lti_data['loginUrl']) : null;
+                            $lti_data['redirectionUrl'] = isset($lti_data['redirectionUrl']) ? trim($lti_data['redirectionUrl']) : null;
+                            $lti_data['deepLinkUrl'] = isset($lti_data['deepLinkUrl']) ? trim($lti_data['deepLinkUrl']) : null;
+                            $lti_data['privateKey'] = isset($lti_data['privateKey']) ? trim($lti_data['privateKey']) : null;
 
                             // Check if data are not null
                             if (
