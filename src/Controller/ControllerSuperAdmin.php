@@ -52,14 +52,14 @@ class ControllerSuperAdmin extends Controller
                     if (!$link || !$regular || !$group) return ['success' => false, 'message' => 'not_found'];
                     if ($link->getRights() == 1) return ['success' => false, 'message' => 'already_admin'];
 
-                    $groupName = htmlspecialchars($group->getName());
+                    $groupName = htmlspecialchars(html_entity_decode($group->getName()));
                     if ($decision === 'accept') {
                         $link->setRights(1);
                         $this->entityManager->flush();
-                        $subject = "Vous êtes administrateur du groupe {$group->getName()}";
+                        $subject = "Vous êtes administrateur du groupe " . html_entity_decode($group->getName());
                         $body = "<p>Votre demande a été acceptée : vous êtes maintenant administrateur du groupe <b>$groupName</b>. Vous pouvez gérer ses membres depuis vos paramètres, via « Passer en mode admin de groupe ».</p>";
                     } else {
-                        $subject = "Votre demande d'administration du groupe {$group->getName()}";
+                        $subject = "Votre demande d'administration du groupe " . html_entity_decode($group->getName());
                         $body = "<p>Votre demande pour devenir administrateur du groupe <b>$groupName</b> n'a pas été acceptée. Pour plus d'informations, répondez simplement à ce mail.</p>";
                     }
                     // Mailer echoes SMTP errors, which would corrupt the JSON response
@@ -403,8 +403,8 @@ class ControllerSuperAdmin extends Controller
                         isset($data['global_restriction']) && $data['global_restriction'] != null
                     ) {
                         $applications = json_decode($data['applications']);
-                        $group_name = htmlspecialchars($data['name']);
-                        $group_desc = htmlspecialchars($data['description']);
+                        $group_name = strip_tags(trim($data['name']));
+                        $group_desc = strip_tags(trim($data['description']));
                         $global_restrictions = json_decode($data['global_restriction']);
 
                         // group restrictions 
@@ -489,8 +489,8 @@ class ControllerSuperAdmin extends Controller
                         $global_restrictions = json_decode($data['global_restriction']);
 
                         $group_id = htmlspecialchars($data['id']);
-                        $group_name = htmlspecialchars($data['name']);
-                        $group_description = htmlspecialchars($data['description']);
+                        $group_name = strip_tags(trim($data['name']));
+                        $group_description = strip_tags(trim($data['description']));
 
                         $date_begin = $global_restrictions[0] != null ? \DateTime::createFromFormat('Y-m-d', $global_restrictions[0]) : null;
                         $date_end = $global_restrictions[1] != null ? \DateTime::createFromFormat('Y-m-d', $global_restrictions[1]) : null;
@@ -883,7 +883,7 @@ class ControllerSuperAdmin extends Controller
                         isset($data['groupspp']) && $data['groupspp'] != null &&
                         isset($data['page']) && $data['page'] != null
                     ) {
-                        $name = htmlspecialchars($data['name']);
+                        $name = trim($data['name']);
                         $page = htmlspecialchars($data['page']);
                         $groupspp = htmlspecialchars($data['groupspp']);
                         return $this->entityManager->getRepository(Groups::class)->searchGroup($name, $page, $groupspp);
