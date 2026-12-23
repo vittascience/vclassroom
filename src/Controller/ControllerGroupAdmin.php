@@ -358,7 +358,7 @@ class ControllerGroupAdmin extends Controller
                     } else {
                         $userMail = $userR->getEmail();
                     }
-                    $groupName = $group->getName();
+                    $groupName = htmlspecialchars(html_entity_decode($group->getName()));
 
 
                     $admins = $this->entityManager->getRepository(UsersLinkGroups::class)->findBy(['group' => $group_id, 'rights' => 1]);
@@ -680,9 +680,9 @@ class ControllerGroupAdmin extends Controller
                     $regular = $this->entityManager->getRepository(Regular::class)->findOneBy(['user' => $userId]);
                     $userName = htmlspecialchars($user->getFirstname() . ' ' . $user->getSurname());
                     $userEmail = htmlspecialchars($regular->getEmail());
-                    $groupName = htmlspecialchars($group->getName());
+                    $groupName = htmlspecialchars(html_entity_decode($group->getName()));
                     $answerLink = $_ENV['VS_HOST'] . "/classroom/group_admin_request.php?user=$userId&group=$groupId";
-                    $subject = "Demande d'administration de groupe : {$group->getName()}";
+                    $subject = "Demande d'administration de groupe : " . html_entity_decode($group->getName());
                     $body = "
                         <p>$userName ($userEmail, id $userId) demande à devenir administrateur du groupe <b>$groupName</b> (id $groupId), qui n'en a pas.</p>
                         <p>Pour accepter ou refuser (connexion en super admin requise) : <a href='$answerLink'>$answerLink</a></p>

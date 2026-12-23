@@ -120,8 +120,10 @@ class GroupsRepository extends EntityRepository
             ->createQueryBuilder()
             ->select("g.id, g.name, g.description, g.link, g.maxStudents, g.maxTeachers, g.maxStudentsPerTeachers, g.dateBegin, g.dateEnd")
             ->from(Groups::class, 'g')
-            ->where('g.name LIKE :name OR g.description LIKE :name')
+            // Rows written before plain-text storage hold the HTML-encoded form
+            ->where('g.name LIKE :name OR g.description LIKE :name OR g.name LIKE :encoded OR g.description LIKE :encoded')
             ->setParameter('name', '%' . $string . '%')
+            ->setParameter('encoded', '%' . htmlspecialchars($string) . '%')
             ->getQuery();
 
         $paginator = new Paginator($Groups);
