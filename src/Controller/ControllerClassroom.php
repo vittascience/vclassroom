@@ -115,8 +115,8 @@ class ControllerClassroom extends Controller
 
                 // bind and sanitize incoming data, boolean "isBlocked" is received has a string "true"
                 $currentUserId = $_SESSION["id"];
-                $classroomName = !empty($_POST['name']) ? htmlspecialchars(strip_tags(trim($_POST['name']))) : '';
-                $school = !empty($_POST['school']) ? htmlspecialchars(strip_tags(trim($_POST['school']))) : '';
+                $classroomName = !empty($_POST['name']) ? strip_tags(trim($_POST['name'])) : '';
+                $school = !empty($_POST['school']) ? strip_tags(trim($_POST['school'])) : '';
                 $isBlocked = !empty($_POST['isBlocked']) ? htmlspecialchars(strip_tags(trim($_POST['isBlocked']))) : false;          
                 $demoStudent = $this->manageDemoStudentPseudo();
 
@@ -257,8 +257,8 @@ class ControllerClassroom extends Controller
                 if (empty($_SESSION['id'])) return ["errorType" => "classroomUpdateNotAuthenticated"];
 
                 // bind and sanitize incoming data, hint => isBlocked is received as a string type 
-                $name = !empty($_POST['name']) ? htmlspecialchars(strip_tags(trim($_POST['name']))) : '';
-                $school = !empty($_POST['school']) ? htmlspecialchars(strip_tags(trim($_POST['school']))) : '';
+                $name = !empty($_POST['name']) ? strip_tags(trim($_POST['name'])) : '';
+                $school = !empty($_POST['school']) ? strip_tags(trim($_POST['school'])) : '';
                 $link = !empty($_POST['link']) ? htmlspecialchars(strip_tags(trim($_POST['link']))) : '';
                 $isBlocked = !empty($_POST['isBlocked']) ? htmlspecialchars(strip_tags(trim($_POST['isBlocked']))) : '';
 
