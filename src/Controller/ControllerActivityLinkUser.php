@@ -186,7 +186,7 @@ class ControllerActivityLinkUser extends Controller
                 $dateEnd = !empty($_POST['dateEnd']) ? htmlspecialchars(strip_tags(trim($_POST['dateEnd']))) : '';
                 $evaluation = !empty($_POST['evaluation']) ? htmlspecialchars(strip_tags(trim($_POST['evaluation']))) : '';
                 $autocorrection = !empty($_POST['autocorrection']) ? htmlspecialchars(strip_tags(trim($_POST['autocorrection']))) : '';
-                $introduction = !empty($_POST['introduction']) ? htmlspecialchars(strip_tags(trim($_POST['introduction']))) : '';
+                $introduction = !empty($_POST['introduction']) ? strip_tags(trim($_POST['introduction'])) : '';
                 $retroAttribution = !empty($_POST['retroAttribution']) ? htmlspecialchars(strip_tags(trim($_POST['retroAttribution']))) : '';
                 $reference = !empty($_POST['ref']) ? htmlspecialchars(strip_tags(trim($_POST['ref']))) : '';
 
@@ -346,7 +346,7 @@ class ControllerActivityLinkUser extends Controller
                 // bind incoming data
                 $activityId = !empty($_POST['id']) ? intval($_POST['id']) : 0;
                 $correction = isset($_POST['correction']) ? intval($_POST['correction']) : null;
-                $commentary = !empty($_POST['commentary']) ? htmlspecialchars(strip_tags(trim($_POST['commentary']))) : '';
+                $commentary = !empty($_POST['commentary']) ? strip_tags(trim($_POST['commentary'])) : '';
                 $note = !empty($_POST['note']) ? intval($_POST['note']) : 0;
                 $projectId = !empty($incomingProjectId) ? intval($incomingProjectId) : null;
                 $optionalData = !empty($_POST['optionalData']) ? $_POST['optionalData'] : null;
