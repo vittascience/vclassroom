@@ -52,7 +52,7 @@ class ControllerClassroomLinkUser extends Controller
                 foreach ($incomingUsers as $incomingUser) {
                     // bind and sanitize each incoming user
                     $student = preg_match($alphaNumericRegexWithAccent, $incomingUser)
-                        ? htmlspecialchars(strip_tags(trim($incomingUser)), ENT_QUOTES)
+                        ? strip_tags(trim($incomingUser))
                         : '';
 
                     if (empty($student)) $usersToAddErrorFlag = true;
@@ -198,7 +198,7 @@ class ControllerClassroomLinkUser extends Controller
                 // bind and sanitize incoming users array
                 foreach ($incomingUsers as $incomingUser) {
 
-                    $studentPseudo = htmlspecialchars(strip_tags(trim($incomingUser['apprenant'])));
+                    $studentPseudo = strip_tags(trim($incomingUser['apprenant']));
                     $studentPassword = !empty($incomingUser['mot_de_passe'])
                         ? htmlspecialchars(strip_tags(trim($incomingUser['mot_de_passe'])))
                         :  passwordGenerator();
